@@ -89,3 +89,19 @@ def test_invalid_negative_quantity_rejected():
 def test_get_nonexistent_product_not_found():
     response = client.get("/api/inventory/products/999999")
     assert response.status_code in (404, 405)
+
+
+def test_invalid_expiry_date_rejected():
+    response = client.post(
+        "/api/inventory/products",
+        json={
+            "name": "Fresh Butter",
+            "sku": "BTR-505",
+            "category": "Dairy",
+            "quantity": 10,
+            "unit_price": 6.0,
+            "expiry_date": "invalid-date",
+            "is_perishable": True,
+        },
+    )
+    assert response.status_code in (400, 422)
